@@ -27,10 +27,10 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
+source-git-commit: bff6d0849a64e77586d23687e70b085d829d2557
 workflow-type: tm+mt
-source-wordcount: '473'
-ht-degree: 6%
+source-wordcount: '463'
+ht-degree: 7%
 ---
 # Feldtypen
 
@@ -38,13 +38,13 @@ In der folgenden Tabelle werden die in Marketo verfügbaren Feldtypen beschriebe
 
 | Feldtyp | Beschreibung | Beispiel |
 | --- | --- | --- |
-| Datum/Uhrzeit | Wird für die Eingabe von Datum und Uhrzeit verwendet. Folgt [W3C-Format](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). Best Practice ist es, den Zeitzonenversatz einzubeziehen. Abschlussdatum plus Stunden und Minuten: JJJJ-MM-TThh:mm:ssTZD, wobei TZD &quot;+hh:mm&quot; oder &quot;-hh:mm&quot; ist Hinweis: Einige Asset-APIs geben „Z+0000“ als TZD für `updatedAt` und `createdAt` zurück. | 07.05.2010:41:32-05:00 |
-| E-Mail | Ein Zeichenfolgenfeld, das E-Mail-Adressen akzeptiert | <example@example.com> |
+| Datum/Uhrzeit | Wird für die Eingabe von Datum und Uhrzeit verwendet. Folgt [W3C-Format](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). Best Practice ist es, den Zeitzonenversatz einzubeziehen. Abschlussdatum plus Stunden und Minuten: `YYYY-MM-DDThh:mm:ssTZD`, wobei TZD `+hh:mm` oder `-hh:mm` ist. Hinweis: Einige Asset-APIs geben „Z+0000“ als TZD für `updatedAt` und `createdAt` zurück. | 07.05.2010:41:32-05:00 |
+| E-Mail | Ein Zeichenfolgenfeld, das E-Mail-Adressen akzeptiert | `<example@example.com>` |
 | Gleitkomma | Ein Zahlenfeld, das reelle Zahlen enthält und eine Dezimalstelle verwenden kann. | 10,4 |
 | Ganzzahl | Ganzzahlen | 10 |
 | Formel | Felder, deren Werte durch Bearbeiten von Daten aus anderen Feldern in einem Lead-Datensatz generiert werden. Sie werden nicht exportiert und können nicht in Smart-Kampagnen verwendet werden. | Siehe diesen [Artikel](https://experienceleague.adobe.com/de/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
 | Prozent | Ein als Ganzzahl ausgedrückter Prozentsatz | 30 |
-| URL | Ein Textfeld, das die Eingabe auf URLs einschränkt, einschließlich des Protokolls der URL. | <http://example.com/> |
+| URL | Ein Textfeld, das die Eingabe auf URLs einschränkt, einschließlich des Protokolls der URL. | `<http://example.com/>` |
 | Telefon | Telefonnummer | 111-111-1111 |
 | Textbereich | Längerer Text. | Unterstützt bis zu 30.000 Byte. Standard-ASCII-Zeichen verwenden 1 Byte pro Zeichen (bis zu 30.000 Zeichen). Unicode-Zeichen können bis zu 4 Byte pro Zeichen verwenden (wodurch die zulässige Zeichenanzahl auf weniger als 30.000 Zeichen reduziert wird). |
 | String | Kürzerer Text | Text mit bis zu 255 Zeichen |
@@ -57,4 +57,7 @@ In der folgenden Tabelle werden die in Marketo verfügbaren Feldtypen beschriebe
 Die Werte für Datum und Uhrzeit müssen zwischen `1000-01-01` und `9999-12-31` liegen.
 Der inklusive DateTime-Bereich ist `1000-01-01T00:00:00` bis `9999-12-31T23:59:59`, nach der Konvertierung in Amerika/Chicago. Datumswerte werden nicht in die Zeitzone konvertiert.
 
-Beim Schreiben durch den direkten Objekt-Service werden ISO-förmige Datums- und Datumszeitwerte außerhalb dieses Bereichs übersprungen. Bei Aktualisierungen wird der vorhandene Wert beibehalten und der normale Standardwert verwendet. Bei anderen fehlerhaften Werten wird die vorhandene Verarbeitung beibehalten. Das explizite Senden von `null` legt nur dieses Attribut auf SQL `NULL` fest und löscht den Datensatz nicht. Für MktSync-Schreibvorgänge werden Datums- und Datumszeitwerte außerhalb des Bereichs als explizite `null` gesendet.
+Beim Schreiben durch den direkten Objekt-Service werden ISO-förmige Werte `Date` und `DateTime` außerhalb dieses Bereichs übersprungen.
+Bei Aktualisierungen wird der vorhandene Wert beibehalten, und es wird der Standardwert erstellt und verwendet.
+Bei anderen fehlerhaften Werten wird die vorhandene Verarbeitung beibehalten. Das explizite Senden von `null` legt nur dieses Attribut auf SQL `NULL` fest und löscht den Datensatz nicht.
+Für MktSync-Schreibvorgänge werden Werte außerhalb des Bereichs von `Date` und `DateTime` als explizite `null` gesendet.
