@@ -61,7 +61,7 @@ Benutzer, die nur über eine API verfügen, überprüfen die Berechtigungen pro 
 | [Fragment löschen](https://developer.adobe.com/marketo-apis/api/asset#operation/deleteContentUsingPOST_fragment) | Assets mit Lese-/Schreibzugriff im Arbeitsbereich des Fragments |
 | [Massenlöschung von Fragmenten](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkDeleteUsingPOST_fragment) | Assets mit Lese-/Schreibzugriff im Arbeitsbereich jedes Fragments |
 | [Fragment abrufen, das von](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsedByUsingPOST_fragment) verwendet wird | Schreibgeschütztes Assets oder Assets mit Lese- und Schreibzugriff |
-| [Massenabruf von Fragmenten durch ](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkUsedByUsingPOST_fragment) | Schreibgeschütztes Assets oder Assets mit Lese- und Schreibzugriff |
+| [Massenabruf von Fragmenten durch &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkUsedByUsingPOST_fragment) | Schreibgeschütztes Assets oder Assets mit Lese- und Schreibzugriff |
 
 Wenn eine Anfrage `workspaceId` zusammen mit einer `folderId` bereitstellt, muss die `workspaceId` mit dem Arbeitsbereich dieses Ordners übereinstimmen.
 

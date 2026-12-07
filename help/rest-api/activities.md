@@ -106,7 +106,7 @@ Optional können Sie die Abfrage mit einem der folgenden Parameter eingrenzen:
 
 >[!CAUTION]
 >
->Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [](migration.md).
+>Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [&#128279;](migration.md).
 
 ```
 GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK7JDSA3I3LCWXH3Y6IIZ7YSGQLXHCPVE5Q====
@@ -171,7 +171,7 @@ Verwenden Sie den Endpunkt [Lead-Änderungen abrufen](https://developer.adobe.co
 
 >[!CAUTION]
 >
->Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [](migration.md).
+>Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [&#128279;](migration.md).
 
 ```http
 GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ&fields=firstName,lastName,department
