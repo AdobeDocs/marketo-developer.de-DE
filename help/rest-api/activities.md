@@ -21,16 +21,16 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # Aktivitäten
 
 Marketo unterstützt viele Aktivitätstypen im Zusammenhang mit Lead-Datensätzen. Nahezu jede Änderung, jede Aktion oder jeder Flussschritt wird im Aktivitätsprotokoll eines Leads aufgezeichnet. Sie können diese Aktivitäten über die API abrufen oder in Smart List- und Smart Campaign-Filtern und -Triggern verwenden.
 
-Jede Aktivität verfügt über eine eindeutige `id` und ist über `leadId` mit einem Lead-Datensatz verbunden, der dem ID-Feld des Datensatzes entspricht. Jede Aktivität hat auch eine `activityDate`.
+Jede Aktivität verfügt über ein eindeutiges `id` und ist über `leadId` mit einem Lead-Datensatz verbunden, der dem ID-Feld des Datensatzes entspricht. Jede Aktivität hat auch eine `activityDate`.
 
 Die verfügbaren Aktivitätstypen variieren je nach Abonnement und jeder Typ hat eine eigene Definition. Die Bedeutung von `primaryAttributeValueId` und `primaryAttributeValue` hängt vom Aktivitätstyp ab.
 
@@ -40,7 +40,7 @@ Die meisten Aktivitäten werden nach einiger Zeit bereinigt.
 
 ## beschreiben
 
-Verwenden Sie den Endpunkt [Aktivitätstypen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) um die verfügbaren Aktivitätstypen und ihre Definitionen für eine Instanz abzurufen.
+Verwenden Sie den Endpunkt [Aktivitätstypen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET), um die verfügbaren Aktivitätstypen und ihre Definitionen für eine Instanz abzurufen.
 
 ```
 GET /rest/v1/activities/types.json
@@ -95,18 +95,18 @@ Die Antwort definiert auch jedes mögliche Attribut für den Aktivitätstyp und 
 
 ## Abfrage
 
-Verwenden Sie den Endpunkt [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) um Aktivitäten abzurufen. Rufen Sie zunächst ein Paging-Token für die Uhrzeit ab, zu der der Aktivitätsabruf beginnen soll. Übergeben Sie dieses Token im `nextPageToken` Abfrageparameter.
+Verwenden Sie den Endpunkt [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET), um Aktivitäten abzurufen. Rufen Sie zunächst ein Paging-Token für die Uhrzeit ab, zu der der Aktivitätsabruf beginnen soll. Übergeben Sie dieses Token im Abfrageparameter `nextPageToken`.
 
-Übergeben Sie bis zu zehn Aktivitätstyp-IDs als kommagetrennte Liste im `activityTypeIds` Abfrageparameter.
+Übergeben Sie im Abfrageparameter `activityTypeIds` bis zu zehn Aktivitätstyp-IDs als kommagetrennte Liste.
 
 Optional können Sie die Abfrage mit einem der folgenden Parameter eingrenzen:
 
 - `listId` beschränkt die Ergebnisse auf Datensätze in einer bestimmten statischen Liste.
-- `leadIds` beschränkt die Ergebnisse auf Aktivitäten für bis zu 30 Leads, die als kommagetrennte Liste bereitgestellt werden.
+- `leadIds` begrenzt die Ergebnisse auf Aktivitäten für bis zu 30 Leads, angegeben als kommagetrennte Liste.
 
 >[!CAUTION]
 >
->Ab dem 30.12.2026 schlagen Aufrufe an die `Get Lead Activities`- und `Get Lead Changes`-Endpunkte, die den `listId` enthalten, fehl (Fehlercode 1003), wenn die Target-Listen 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe [Migrationshandbuch](migration.md).
+>Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [&#128279;](migration.md).
 
 ```
 GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK7JDSA3I3LCWXH3Y6IIZ7YSGQLXHCPVE5Q====
@@ -154,24 +154,24 @@ GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK
 }
 ```
 
-Verwenden Sie für den ersten Aufruf die API Paging-Token abrufen , um `nextPageToken` abzurufen. Übergeben Sie für jeden nachfolgenden Aufruf die von der vorherigen Antwort zurückgegebene `nextPageToken`. Dieser Endpunkt gibt immer `nextPageToken` zurück.
+Verwenden Sie für den ersten Aufruf die API zum Abrufen von Paging-Token , um `nextPageToken` abzurufen. Übergeben Sie für jeden nachfolgenden Aufruf die `nextPageToken`, die von der vorherigen Antwort zurückgegeben wurde. Dieser Endpunkt gibt immer `nextPageToken` zurück.
 
-Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Rufen Sie den Endpunkt mit dem zurückgegebenen `nextPageToken` weiter auf, bis `moreResult` auf „false“ gesetzt ist.
+Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Rufen Sie den Endpunkt mit dem zurückgegebenen `nextPageToken` weiter auf, bis `moreResult` „false“ ist.
 
-Die API kann weniger als 300 Aktivitätselemente zurückgeben, während `moreResult` auf „true“ gesetzt wird. Schließen Sie in diesem Fall die zurückgegebenen `nextPageToken` in einem anderen Aufruf ein, um neuere Aktivitäten abzurufen.
+Die API kann beim Festlegen von `moreResult` auf „true“ weniger als 300 Aktivitätselemente zurückgeben. Schließen Sie in diesem Fall die zurückgegebene `nextPageToken` in einem anderen Aufruf ein, um neuere Aktivitäten abzurufen.
 
-Innerhalb jedes Ergebnis-Array-Elements ersetzt das `marketoGUID` Zeichenfolgenattribut das `id` Ganzzahlattribut als eindeutige Kennung.
+Innerhalb jedes Ergebnis-Array-Elements ersetzt das Zeichenfolgenattribut `marketoGUID` das Ganzzahlattribut `id` als eindeutige Kennung.
 
 ### Datenwertänderungen
 
-Verwenden Sie den Endpunkt [Lead-Änderungen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) um Datenwert-Änderungsdatensätze für Lead-Felder abzurufen. Die Benutzeroberfläche unterscheidet sich auf zwei Arten von der API zum Abrufen von Lead-Aktivitäten:
+Verwenden Sie den Endpunkt [Lead-Änderungen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET), um Datenwert-Änderungsdatensätze für Lead-Felder abzurufen. Die Benutzeroberfläche unterscheidet sich auf zwei Arten von der API zum Abrufen von Lead-Aktivitäten:
 
-- Der Endpunkt hat keinen `activityTypeIds`, da er nur die Aktivitäten Datenwertänderung und Neuer Lead zurückgibt.
-- Der erforderliche `fields`-Abfrageparameter akzeptiert eine kommagetrennte Liste von Feldern, deren Änderungen Sie abrufen möchten.
+- Der Endpunkt hat keinen `activityTypeIds`-Parameter, da er nur die Aktivitäten „Datenwertänderung“ und „Neuer Lead“ zurückgibt.
+- Der erforderliche Abfrageparameter `fields` akzeptiert eine kommagetrennte Liste von Feldern, deren Änderungen Sie abrufen möchten.
 
 >[!CAUTION]
 >
->Ab dem 30.12.2026 schlagen Aufrufe an die `Get Lead Activities`- und `Get Lead Changes`-Endpunkte, die den `listId` enthalten, fehl (Fehlercode 1003), wenn die Target-Listen 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe [Migrationshandbuch](migration.md).
+>Ab dem 30.12.2026 schlagen Aufrufe an die Endpunkte `Get Lead Activities` und `Get Lead Changes`, die den Parameter `listId` enthalten, fehl (Fehlercode 1003), wenn die Ziellisten 10.000 oder mehr Leads enthalten. Um Service-Unterbrechungen zu vermeiden, stellen Sie sicher, dass -Aufrufe einen ordnungsgemäßen Umfang haben, um diese Beschränkung zu vermeiden. Siehe Migrationshandbuch [&#128279;](migration.md).
 
 ```http
 GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ&fields=firstName,lastName,department
@@ -219,11 +219,11 @@ GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQG
 
 Jede Aktivität in der Antwort verfügt über ein Feld-Array, in dem die Änderungen aufgelistet sind. Jede Änderung gibt die `id` und `name` des Felds zusammen mit den neuen und alten Werten an.
 
-Innerhalb jedes Ergebnis-Array-Elements ersetzt das `marketoGUID` Zeichenfolgenattribut das `id` Ganzzahlattribut als eindeutige Kennung.
+Innerhalb jedes Ergebnis-Array-Elements ersetzt das Zeichenfolgenattribut `marketoGUID` das Ganzzahlattribut `id` als eindeutige Kennung.
 
 ### Gelöschte Leads
 
-Verwenden Sie den Endpunkt [Gelöschte Leads abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getDeletedLeadsUsingGET) um gelöschte Lead-Aktivitäten aus Marketo abzurufen.
+Verwenden Sie den Endpunkt [Gelöschte Leads abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getDeletedLeadsUsingGET), um gelöschte Lead-Aktivitäten aus Marketo abzurufen.
 
 ```http
 GET /rest/v1/activities/deletedleads.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ
@@ -260,30 +260,30 @@ GET /rest/v1/activities/deletedleads.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQ
 }
 ```
 
-Innerhalb jedes Ergebnis-Array-Elements ersetzt das `marketoGUID` Zeichenfolgenattribut das `id` Ganzzahlattribut als eindeutige Kennung.
+Innerhalb jedes Ergebnis-Array-Elements ersetzt das Zeichenfolgenattribut `marketoGUID` das Ganzzahlattribut `id` als eindeutige Kennung.
 
 ### Seitendurchlauf der Ergebnisse
 
-Standardmäßig geben die Endpunkte in diesem Abschnitt 300 Aktivitätselemente gleichzeitig zurück. Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Übergeben Sie die zurückgegebene `nextPageToken` bei jedem nachfolgenden Aufruf, bis `moreResult` „false“ ist.
+Standardmäßig geben die Endpunkte in diesem Abschnitt 300 Aktivitätselemente gleichzeitig zurück. Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Übergeben Sie bei jedem nachfolgenden Aufruf die zurückgegebene `nextPageToken`, bis `moreResult` „false“ ist.
 
-Ein Endpunkt kann beim Festlegen von `moreResult` auf „true“ weniger als 300 Aktivitätselemente zurückgeben. Schließen Sie in diesem Fall die zurückgegebenen `nextPageToken` in einem anderen Aufruf ein, um neuere Aktivitäten abzurufen. URL-`nextPageToken` in der Anfrage kodieren
+Ein Endpunkt kann beim Festlegen von `moreResult` auf „true“ weniger als 300 Aktivitätselemente zurückgeben. Schließen Sie in diesem Fall die zurückgegebene `nextPageToken` in einem anderen Aufruf ein, um neuere Aktivitäten abzurufen. URL-Codierung `nextPageToken` in der Anfrage.
 
 ## Benutzerdefinierte Aktivitätstypen
 
-Benutzerdefinierte Aktivitäten funktionieren wie Standardaktivitäten, aber Drittanbieter verwalten ihre Schemata. Benutzerdefinierte Aktivitätsdatensätze verknüpfen mit Lead-Datensätzen über `leadId`, und ihre primären und sekundären Attribute sind benutzerdefiniert.
+Benutzerdefinierte Aktivitäten funktionieren wie Standardaktivitäten, aber Drittanbieter verwalten ihre Schemata. Benutzerdefinierte Aktivitätsdatensätze verknüpfen sich mit Lead-Datensätzen über `leadId`, und ihre primären und sekundären Attribute sind benutzerdefiniert.
 
 Wenn ein benutzerdefinierter Aktivitätstyp genehmigt wird, erstellt Marketo einen entsprechenden Smart List-Trigger und -Filter. Sie können dann Leads basierend auf aktuellen oder historischen benutzerdefinierten Aktivitätsdaten verarbeiten.
 
 - Maximal benutzerdefinierte Aktivitäten: 10
 - Maximal Attribute pro benutzerdefinierter Aktivität: 20
 
-Rufen Sie benutzerdefinierte Aktivitätsdaten über die API [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) auf die gleiche Weise wie Standardaktivitäten ab.
+Benutzerdefinierte Aktivitätsdaten können auf die gleiche Weise wie Standardaktivitäten über die API [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) abgerufen werden.
 
 ## Abfragetypen
 
-Verwenden [Abrufen benutzerdefinierter Aktivitätstypen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET) um Details zu den in einer Marketo-Instanz bereitgestellten Typen abzurufen. Verwenden Sie [Beschreibung des benutzerdefinierten Aktivitätstyps](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET) um Attributmetadaten für einen bestimmten Typ abzurufen.
+Verwenden Sie [Benutzerdefinierte Aktivitätstypen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET), um Details zu den in einer Marketo-Instanz bereitgestellten Typen abzurufen. Verwenden Sie [Benutzerdefinierten Aktivitätstyp beschreiben](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET), um Attributmetadaten für einen bestimmten Typ abzurufen.
 
-Der Standardendpunkt [Aktivitätstypen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) gibt auch benutzerdefinierte Aktivitätsmetadaten zurück, aber er identifiziert nicht, ob ein Typ benutzerdefiniert ist.
+Der standardmäßige Endpunkt [Aktivitätstypen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) gibt auch benutzerdefinierte Aktivitätsmetadaten zurück, aber er identifiziert nicht, ob ein Typ benutzerdefiniert ist.
 
 ### Typen abrufen
 
@@ -313,7 +313,7 @@ GET /rest/v1/activities/external/types.json
 
 ### Typen beschreiben
 
-Um einen Typ zu beschreiben, übergeben Sie `apiName` als Pfadparameter. Standardmäßig gibt der Endpunkt die genehmigte Version der Aktivität zurück. Um die Entwurfsversion abzurufen, übergeben Sie den optionalen `draft=true`.
+Um einen Typ zu beschreiben, übergeben Sie `apiName` als Pfadparameter. Standardmäßig gibt der Endpunkt die genehmigte Version der Aktivität zurück. Um die Entwurfsversion abzurufen, übergeben Sie den optionalen Parameter `draft=true`.
 
 ```http
 GET /rest/v1/activities/external/type/{apiName}/describe.json
@@ -363,17 +363,17 @@ GET /rest/v1/activities/external/type/{apiName}/describe.json
 
 Jeder benutzerdefinierte Aktivitätstyp erfordert einen Anzeigenamen, einen API-Namen, einen Trigger-Namen, einen Filternamen und ein Primärattribut. Verwenden Sie die folgenden Richtlinien, um die Typen mit den Konventionen von Marketo konsistent zu halten und Namenskollisionen zu vermeiden:
 
-- **Anzeigename:** Beschreiben Sie kurz, was ein Aktivitätsdatensatz darstellt, z. B. „E-Mail senden“ oder „Datenwert ändern“. Verwenden Sie das infinitive Formular, z. B. „An einer Veranstaltung teilnehmen“. Anzeigenamen akzeptieren alphanumerische Zeichen, Leerzeichen und Unterstriche und müssen mindestens einen Buchstaben enthalten.
+- **Anzeigename:** Beschreibt kurz, was ein Aktivitätsdatensatz darstellt, z. B. „E-Mail senden“ oder „Datenwert ändern“. Verwenden Sie das infinitive Formular, z. B. „An einer Veranstaltung teilnehmen“. Anzeigenamen akzeptieren alphanumerische Zeichen, Leerzeichen und Unterstriche und müssen mindestens einen Buchstaben enthalten.
 
-- **API-Name** Verwenden Sie alphanumerische Zeichen mit einer maximalen Länge von 255. Wenn Sie LaunchPoint-Partner sind, stellen Sie den Namen der Aktivitätstyp-API einen repräsentativen Namespace voran, um Konflikte mit vom Kunden bereitgestellten Typen zu vermeiden. Verwenden Sie Kleinbuchstaben oder Binnenmajuskeln, um API-Namen von anderen Zeichenfolgen zu unterscheiden.
+- **API-Name:** Verwenden Sie alphanumerische Zeichen mit einer maximalen Länge von 255 Zeichen. Wenn Sie LaunchPoint-Partner sind, stellen Sie den Namen der Aktivitätstyp-API einen repräsentativen Namespace voran, um Konflikte mit vom Kunden bereitgestellten Typen zu vermeiden. Verwenden Sie Kleinbuchstaben oder Binnenmajuskeln, um API-Namen von anderen Zeichenfolgen zu unterscheiden.
 
-- **Beschreibung:** Beschreiben Sie bei Aktivitäten mit nicht offensichtlichem Verhalten, was der Aktivitätstyp in Bezug auf den Lead darstellt.
+- **Beschreibung:** Für Aktivitäten mit nicht offensichtlichem Verhalten müssen Sie erklären, was der Aktivitätstyp in Bezug auf den Lead darstellt.
 
-- **Name des Triggers:** Geben Sie einen eindeutigen, für Menschen lesbaren Namen in der Präsenz der dritten Person an, z. B. „Teilnahme an einem Event“. LaunchPoint-Partner sollten ihren Firmennamen, z. B. „Teilnahme am Webinar - Acme Company“, angeben.
+- **Name des Triggers:** Geben Sie einen eindeutigen, für Menschen lesbaren Namen in der Präsenz-Voreinstellung der dritten Person an, z. B. „Teilnahme an einem Event“. LaunchPoint-Partner sollten ihren Firmennamen, z. B. „Teilnahme am Webinar - Acme Company“, angeben.
 
-- **Filtername:** Geben Sie einen eindeutigen, für Menschen lesbaren Namen in der Vergangenheitsform der dritten Person an, z. B. „An einem Ereignis teilgenommen“. LaunchPoint-Partner sollten ihren Firmennamen, z. B. „Teilnahme am Webinar - Acme Company“, angeben.
+- **Filtername:** Geben Sie in der Vergangenheitsform einer dritten Person einen eindeutigen, für Menschen lesbaren Namen an, z. B. „An einem Ereignis teilgenommen“. LaunchPoint-Partner sollten ihren Firmennamen, z. B. „Teilnahme am Webinar - Acme Company“, angeben.
 
-- **Primäres Attribut** Wählen Sie für den Aktivitätstyp das Feld mit der höchsten Wertigkeit aus. Bei einer Aktivität des Typs „Teilgenommene Veranstaltung“ ist dieses Feld der Ereignisname. Das Primärattribut wird standardmäßig als Parameter in jedem Trigger oder Filter für den Aktivitätstyp angezeigt. Sein Wert wird auch im Aktivitätsprotokoll einer Person angezeigt, ohne dass eine Aufschlüsselung der Aktivität erforderlich ist.
+- **Primäres Attribut:** Select ist das signifikanteste Feld für den Aktivitätstyp. Bei einer Aktivität des Typs „Teilgenommene Veranstaltung“ ist dieses Feld der Ereignisname. Das Primärattribut wird standardmäßig als Parameter in jedem Trigger oder Filter für den Aktivitätstyp angezeigt. Sein Wert wird auch im Aktivitätsprotokoll einer Person angezeigt, ohne dass eine Aufschlüsselung der Aktivität erforderlich ist.
 
 Ein neuer benutzerdefinierter Aktivitätstyp wird als Entwurf erstellt. Validieren Sie den Typ, bevor Sie Aktivitätsdatensätze dieses Typs hinzufügen. Aktualisierungen gelten für die Entwurfsversion und müssen genehmigt werden, bevor sie in der Live-Version angezeigt werden. Nachdem ein benutzerdefinierter Aktivitätstyp genehmigt wurde und verwendet wird, können die vorherigen Felder nicht mehr geändert werden.
 
@@ -486,7 +486,7 @@ Bevor Sie das primäre Attribut eines Aktivitätstyps ändern, stufen Sie das vo
 
 ### Erstellen von Attributen
 
-Um ein Attribut zu erstellen, übergeben Sie den erforderlichen `apiName`. Die Parameter `name` und `dataType` sind ebenfalls erforderlich. Die Parameter „description“ und &quot;`isPrimary`&quot; sind optional.
+Um ein Attribut zu erstellen, übergeben Sie den erforderlichen Pfadparameter `apiName`. Die Parameter `name` und `dataType` sind ebenfalls erforderlich. Die Beschreibung und die Parameter `isPrimary` sind optional.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/create.json
@@ -553,7 +553,7 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/create.json
 
 ### Attribute aktualisieren
 
-Beim Aktualisieren von Attributen ist das Attribut `apiName` der Primärschlüssel und muss bereits vorhanden sein. Sie können `apiName` nicht durch eine Aktualisierung ändern.
+Beim Aktualisieren von Attributen ist das Attribut `apiName` der Primärschlüssel und muss bereits vorhanden sein. `apiName` kann nicht durch eine Aktualisierung geändert werden.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/update.json
@@ -620,7 +620,7 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/update.json
 
 ### Attribute löschen
 
-Um ein Attribut zu löschen, übergeben Sie den erforderlichen `apiName` für die benutzerdefinierte Aktivität. Übergeben Sie außerdem den erforderlichen Attributparameter als Array von Attributobjekten. Jedes Objekt muss einen `apiName` für den benutzerdefinierten Aktivitätstyp enthalten.
+Um ein Attribut zu löschen, übergeben Sie den erforderlichen Pfadparameter `apiName` für die benutzerdefinierte Aktivität. Übergeben Sie außerdem den erforderlichen Attributparameter als Array von Attributobjekten. Jedes Objekt muss einen `apiName`-Parameter für den benutzerdefinierten Aktivitätstyp enthalten.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
@@ -668,7 +668,15 @@ Verwenden Sie benutzerdefinierte Objekte für personenbezogene Datensätze, die 
 
 Das Eingabeelement ist ein Array von Aktivitätsobjekten. Sie können maximal 300 Aktivitätsdatensätze gleichzeitig senden.
 
-Die Member `leadId`, `activityDate`, `activityTypeId`, `primaryAttributeValue` und attributes sind erforderlich. Das Attribut-Array muss das nicht-primäre Attribut enthalten. Geben Sie ihn entweder mit Name (Feldname) oder API-Name (API-Name) und dem Wert für den festzulegenden Wert an.
+Jede Eingabeaktivität erfordert die folgenden Felder:
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+Um ein sekundäres Attribut festzulegen, fügen Sie es in das Array `attributes` mit `apiName` (dem API-Namen des Attributs) und `value` ein. Verwenden Sie `apiName`, nicht den Anzeigenamen oder ein `name`-Feld.
 
 ```http
 POST /rest/v1/activities/external.json
