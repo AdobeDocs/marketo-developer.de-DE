@@ -82,7 +82,7 @@ GET /rest/v1/leads/describe.json
 
 Tatsächliche Antworten enthalten mehr Felder im Ergebnis-Array. Jedes Element stellt ein für den Lead-Datensatz verfügbares Feld dar und enthält mindestens eine ID, einen displayName und einen Datentyp.
 
-Die untergeordneten REST-Objekte werden nur angezeigt, wenn das Feld für die entsprechende API gültig ist. Die `readOnly`-Eigenschaft gibt an, ob die entsprechende API das Feld aktualisieren kann. Wenn vorhanden, gibt die Length-Eigenschaft die maximale Feldlänge an, und die DataType-Eigenschaft gibt den Datentyp des Felds an.
+Die untergeordneten REST-Objekte werden nur angezeigt, wenn das Feld für die entsprechende API gültig ist. Die Eigenschaft `readOnly` gibt an, ob die entsprechende API das Feld aktualisieren kann. Wenn vorhanden, gibt die Length-Eigenschaft die maximale Feldlänge an, und die DataType-Eigenschaft gibt den Datentyp des Felds an.
 
 ## Abfrage
 
@@ -91,7 +91,7 @@ Verwenden Sie eine von zwei primären Methoden zum Abrufen von Leads:
 - Lead nach ID abrufen akzeptiert eine Lead-ID als Pfadparameter und gibt einen Lead-Datensatz zurück.
 - Leads nach Filtertyp abrufen Sucht Datensätze, deren ausgewähltes Feld mit einem der angegebenen Werte übereinstimmt.
 
-Bei „Lead nach ID abrufen“ können Sie optional einen Feldparameter mit einer kommagetrennten Liste von Feldnamen übergeben, die zurückgegeben werden sollen. Wenn in der Anfrage Felder ausgelassen werden, umfasst die Antwort `email`, `updatedAt`, `createdAt`, `lastName`, `firstName` und `id`. Wenn ein angefordertes Feld nicht zurückgegeben wird, ist sein Wert impliziert null.
+Bei „Lead nach ID abrufen“ können Sie optional einen Feldparameter mit einer kommagetrennten Liste von Feldnamen übergeben, die zurückgegeben werden sollen. Wenn die Anfrage Felder auslässt, enthält die Antwort `email`, `updatedAt`, `createdAt`, `lastName`, `firstName` und `id`. Wenn ein angefordertes Feld nicht zurückgegeben wird, ist sein Wert impliziert null.
 
 ### Anfrage
 
@@ -175,7 +175,7 @@ Wenn keine Datensätze übereinstimmen, zeigt die Antwort Erfolg an und enthält
 }
 ```
 
-Sowohl Lead nach ID abrufen als auch Leads nach Filtertyp abrufen akzeptieren einen Feldabfrageparameter, der eine kommagetrennte Liste von API-Feldern enthält. Wenn Felder vorhanden sind, enthält jeder Antwortdatensatz die aufgelisteten Felder. Wenn sie ausgelassen wird, umfasst die Antwort `id`, `email`, `updatedAt`, `createdAt`, `firstName` und `lastName`.
+Sowohl Lead nach ID abrufen als auch Leads nach Filtertyp abrufen akzeptieren einen Feldabfrageparameter, der eine kommagetrennte Liste von API-Feldern enthält. Wenn Felder vorhanden sind, enthält jeder Antwortdatensatz die aufgelisteten Felder. Wenn sie ausgelassen wird, enthält die Antwort `id`, `email`, `updatedAt`, `createdAt`, `firstName` und `lastName`.
 
 ## ADOBE ECID
 
@@ -187,7 +187,7 @@ Die Lead-API kann Lead-Datensätze erstellen, aktualisieren und löschen. Vorgä
 
 >[!NOTE]
 >
-> Die Aktualisierung von Unternehmensfeldern mit dem Endpunkt [Leads synchronisieren](https://developer.adobe.com/marketo-apis/api/mapi#operation/syncLeadUsingPOST) wird nicht unterstützt. Verwenden [&#x200B; stattdessen den Endpunkt &#x200B;](https://developer.adobe.com/marketo-apis/api/mapi#operation/syncCompaniesUsingPOST)Unternehmen synchronisieren“.
+> Die Aktualisierung von Unternehmensfeldern mit dem Endpunkt [Leads synchronisieren](https://developer.adobe.com/marketo-apis/api/mapi#operation/syncLeadUsingPOST) wird nicht unterstützt. Verwenden Sie stattdessen den Endpunkt [Unternehmen synchronisieren](https://developer.adobe.com/marketo-apis/api/mapi#operation/syncCompaniesUsingPOST).
 
 >[!NOTE]
 >
@@ -250,20 +250,20 @@ POST /rest/v1/leads.json
 
 Die Anfrage verwendet zwei wichtige Felder:
 
-- `action` gibt den Vorgangstyp an: `createOrUpdate`, `createOnly`, `updateOnly` oder `createDuplicate`. Wenn sie ausgelassen wird, wird standardmäßig `createOrUpdate` verwendet.
-- `lookupField` gibt den Schlüssel an, wenn die Aktion `createOrUpdate` oder `updateOnly` wird. Wenn sie ausgelassen wird, wird standardmäßig `email` verwendet.
+- `action` gibt den Vorgangstyp an: `createOrUpdate`, `createOnly`, `updateOnly` oder `createDuplicate`. Wenn er ausgelassen wird, ist der Standardwert `createOrUpdate`.
+- `lookupField` gibt den Schlüssel an, wenn die Aktion `createOrUpdate` oder `updateOnly` ist. Wenn er ausgelassen wird, ist der Standardwert `email`.
 
-Standardmäßig verwendet der Vorgang die Standardpartition. Der optionale `partitionName` funktioniert nur, wenn die Aktion `createOnly` oder `createOrUpdate` ist. Um `partitionName` als zusätzliche Deduplizierungskriterien zu verwenden, schließen Sie es in den Quelltyp für benutzerdefinierte Deduplizierungsregeln ein.
+Standardmäßig verwendet der Vorgang die Standardpartition. Der optionale Parameter `partitionName` funktioniert nur, wenn die Aktion `createOnly` oder `createOrUpdate` ist. Um `partitionName` als zusätzliche Deduplizierungskriterien zu verwenden, schließen Sie es in den Quelltyp für benutzerdefinierte Deduplizierungsregeln ein.
 
 Während einer Aktualisierung gibt die API einen Fehler zurück, wenn der Lead nicht in der angegebenen Partition vorhanden ist oder wenn der Benutzer, der nur über eine API verfügt, nicht auf diese Partition zugreifen kann.
 
-Da `id` ein vom System verwalteter eindeutiger Schlüssel ist, schließen Sie ihn nur mit der `updateOnly` ein.
+Da `id` ein vom System verwalteter eindeutiger Schlüssel ist, schließen Sie ihn nur mit der Aktion `updateOnly` ein.
 
-Die Anfrage muss einen `input` enthalten, der ein Array von Lead-Datensätzen enthält. Jeder Lead-Datensatz ist ein JSON-Objekt mit einer beliebigen Anzahl von Lead-Feldern. Schlüssel müssen innerhalb jedes Datensatzes eindeutig sein, und alle JSON-Zeichenfolgen müssen UTF-8-Codierung verwenden.
+Die Anfrage muss einen `input`-Parameter enthalten, der ein Array von Lead-Datensätzen enthält. Jeder Lead-Datensatz ist ein JSON-Objekt mit einer beliebigen Anzahl von Lead-Feldern. Schlüssel müssen innerhalb jedes Datensatzes eindeutig sein, und alle JSON-Zeichenfolgen müssen UTF-8-Codierung verwenden.
 
 Verwenden Sie `externalCompanyId`, um einen Lead-Datensatz mit einem Firmendatensatz zu verknüpfen. Verwenden Sie `externalSalesPersonId`, um einen Lead-Datensatz mit einem Verkaufspersonendatensatz zu verknüpfen.
 
-Gleichzeitige oder zeitlich eng abgestimmte Upsert-Anfragen können doppelte Datensätze erstellen, wenn mehrere Anfragen denselben Schlüsselwert verwenden, bevor die erste Anfrage zurückgibt. Um Duplikate zu vermeiden, verwenden Sie je nach Bedarf `createOnly` oder `updateOnly`. Alternativ können Sie Aufrufe in die Warteschlange stellen und warten, bis jeder Aufruf zurückgegeben wird, bevor Sie eine weitere Upsert-Nachricht mit demselben Schlüssel senden.
+Gleichzeitige oder zeitlich eng abgestimmte Upsert-Anfragen können doppelte Datensätze erstellen, wenn mehrere Anfragen denselben Schlüsselwert verwenden, bevor die erste Anfrage zurückgibt. Um Duplikate zu vermeiden, verwenden Sie `createOnly` bzw. `updateOnly`. Alternativ können Sie Aufrufe in die Warteschlange stellen und warten, bis jeder Aufruf zurückgegeben wird, bevor Sie eine weitere Upsert-Nachricht mit demselben Schlüssel senden.
 
 ## Felder
 
@@ -313,9 +313,9 @@ GET /rest/v1/leads/schema/fields/{fieldApiName}.json
 
 ## Durchsuchen
 
-Der Endpunkt Lead-Felder abrufen ruft Metadaten für alle Felder im Lead-Objekt ab. Standardmäßig werden maximal 300 Datensätze zurückgegeben. Verwenden Sie den `batchSize` Abfrageparameter, um diese Zahl zu reduzieren.
+Der Endpunkt Lead-Felder abrufen ruft Metadaten für alle Felder im Lead-Objekt ab. Standardmäßig werden maximal 300 Datensätze zurückgegeben. Verwenden Sie den Abfrageparameter `batchSize`, um diese Zahl zu reduzieren.
 
-Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Übergeben Sie die zurückgegebene `nextPageToken` bei jedem nachfolgenden Aufruf, bis `moreResult` „false“ ist.
+Wenn `moreResult` „true“ ist, sind weitere Ergebnisse verfügbar. Übergeben Sie bei jedem nachfolgenden Aufruf die zurückgegebene `nextPageToken`, bis `moreResult` „false“ ist.
 
 ### Anfrage
 
@@ -469,9 +469,9 @@ Der erforderliche Eingabeparameter ist ein Array von Lead-Feld-Objekten. Für je
 
 Optionale Attribute sind `description`, `isHidden`, `isHtmlEncodingInEmail` und `isSensitive`.
 
-Das Namensattribut muss eindeutig sein, mit einem Buchstaben beginnen und nur Buchstaben, Zahlen oder Unterstriche enthalten. Der `displayName` muss eindeutig sein und darf keine Sonderzeichen enthalten.
+Das Namensattribut muss eindeutig sein, mit einem Buchstaben beginnen und nur Buchstaben, Zahlen oder Unterstriche enthalten. `displayName` muss eindeutig sein und darf keine Sonderzeichen enthalten.
 
-Eine gängige Konvention wendet Binnenmajuskeln auf `displayName` an, um einen Namen zu produzieren. Beispiel: Eine `displayName` von „Mein benutzerdefiniertes Feld“ erzeugt den Namen „myCustomField“.
+Eine gängige Konvention wendet Binnenmajuskeln auf `displayName` an, um einen Namen zu erstellen. Beispiel: Eine `displayName` von „Mein benutzerdefiniertes Feld“ erzeugt einen Namen von „myCustomField“.
 
 ### Anfrage
 
@@ -602,7 +602,7 @@ Der Endpunkt Lead-Feld aktualisieren aktualisiert ein benutzerdefiniertes Feld i
 </tbody>
 </table>
 
-Der erforderliche `fieldApiName` gibt den API-Namen des zu aktualisierenden Felds an. Der erforderliche Eingabeparameter ist ein Array, das ein Lead-Feldobjekt mit einem oder mehreren Attributen enthält.
+Der erforderliche Pfadparameter `fieldApiName` gibt den API-Namen des zu aktualisierenden Felds an. Der erforderliche Eingabeparameter ist ein Array, das ein Lead-Feldobjekt mit einem oder mehreren Attributen enthält.
 
 ### Anfrage
 
@@ -641,13 +641,13 @@ POST /rest/v1/leads/schema/fields/{fieldApiName}.json
 
 ## Pushen eines Leads an Marketo
 
-Lead per Push übertragen ist eine Alternative zur Lead-Synchronisierung und bietet mehr Auslöseoptionen, ähnlich wie bei einem Marketo-Formular. Zusätzlich zur Synchronisierung von Lead-Feldern kann der Endpunkt einen Lead basierend auf einem Cookie-Wert verknüpfen. Übergeben Sie den `mkt_tok`, der durch einen Klick aus einer Marketo-E-Mail generiert wurde, oder übergeben Sie einen Programmnamen im Aufruf.
+Lead per Push übertragen ist eine Alternative zur Lead-Synchronisierung und bietet mehr Auslöseoptionen, ähnlich wie bei einem Marketo-Formular. Zusätzlich zur Synchronisierung von Lead-Feldern kann der Endpunkt einen Lead basierend auf einem Cookie-Wert verknüpfen. Übergeben Sie den durch einen Klick aus einer Marketo-E-Mail generierten Wert `mkt_tok` oder übergeben Sie einen Programmnamen im Aufruf.
 
 Der Endpunkt erstellt außerdem eine auslösbare Aktivität, die mit einem Marketo-Programm, einer-Kampagne oder beidem verknüpft ist. Verwenden Sie diese Aktivität, um Workflows aus Lead-Erfassungsereignissen zu starten, die einer bestimmten Kampagne oder einem bestimmten Programm zugeordnet wurden.
 
 Lead per Push übertragen verwendet dieselben Primärschlüssel und Feld-API-Namen wie Leads synchronisieren. Es hat keinen Aktionsparameter, da es immer eine Upsert-Aktion ausführt.
 
-Die `programName`- und Eingabeparameter sind erforderlich. Der Eingabeparameter ist ein Array von Lead-Objekten, und die resultierende Aktivität wird dem benannten Programm zugeordnet. Die Parameter `lookupField`, `source` und `reason` sind optional. Fügen Sie beliebige Zeichenfolgen in `source` und `reason` hinzu, um diese Werte in die resultierenden Aktivitäten einzuschließen. Sie können die Werte als Einschränkungen in den entsprechenden Triggern (Lead wird an Marketo gepusht) und Filtern (Lead wurde an Marketo gepusht) verwenden.
+Die Eingabeparameter `programName` und sind erforderlich. Der Eingabeparameter ist ein Array von Lead-Objekten, und die resultierende Aktivität wird dem benannten Programm zugeordnet. Die Parameter `lookupField`, `source` und `reason` sind optional. Fügen Sie beliebige Zeichenfolgen in `source` und `reason` hinzu, um diese Werte in die resultierenden Aktivitäten einzuschließen. Sie können die Werte als Einschränkungen in den entsprechenden Triggern (Lead wird an Marketo gepusht) und Filtern (Lead wurde an Marketo gepusht) verwenden.
 
 Um frühere anonyme Aktivitäten mit einem neu erstellten Lead zu verknüpfen, lassen Sie das Cookie-Attribut aus dem Lead-Objekt weg und rufen Sie Lead verknüpfen nach Lead-Push auf. Um einen Lead ohne Aktivitätsverlauf zu erstellen, geben Sie das Cookie-Attribut im Lead-Objekt an.
 
@@ -715,7 +715,7 @@ POST /rest/v1/leads/push.json
 }
 ```
 
-Um den `mkt_tok` zu übergeben, weisen Sie seinen Wert dem mktToken-Element in einem Lead-Datensatz innerhalb des Eingabeparameters zu.
+Um den Parameter `mkt_tok` zu übergeben, weisen Sie seinen Wert dem mktToken-Element in einem Lead-Datensatz innerhalb des Eingabeparameters zu.
 
 ### Textkörper
 
@@ -749,15 +749,15 @@ Der Endpunkt „Formular senden“ unterstützt die folgenden Funktionen:
 - Verknüpft einen Lead basierend auf einem Cookie-Wert.
 - Überprüft Formularfelder.
 
-Senden Sie ein Formular mit dem standardmäßigen Lead-Datenbankmuster. Übergeben Sie einen Objektdatensatz in das erforderliche Eingabeelement des JSON-Bodys der POST-Anfrage. Das erforderliche `formId` enthält die Marketo-Zielformular-ID.
+Senden Sie ein Formular mit dem standardmäßigen Lead-Datenbankmuster. Übergeben Sie einen Objektdatensatz in das erforderliche Eingabeelement des JSON-Bodys der POST-Anfrage. Das erforderliche Element `formId` enthält die Ziel-Marketo-Formular-ID.
 
 Verwenden Sie die optionale `programId`, um das Programm zu identifizieren, das den Lead, die benutzerdefinierten Felder des Programmmitglieds oder beides erhält. Wenn `programId` vorhanden ist, wird der Lead zusammen mit allen Programmteilnehmerfeldern im Formular zum Programm hinzugefügt. Das Programm muss sich im selben Arbeitsbereich wie das Formular befinden.
 
-Wenn das Formular keine benutzerdefinierten Felder für Programmmitglieder enthält und `programId` weggelassen wird, wird der Lead nicht zu einem Programm hinzugefügt. Wenn das Formular zu einem Programm gehört, ein oder mehrere benutzerdefinierte Felder für Programmmitglieder enthält und `programId` auslässt, verwendet der Endpunkt das Programm des Formulars.
+Wenn das Formular keine benutzerdefinierten Felder für Programmmitglieder enthält und `programId` ausgelassen wird, wird der Lead nicht zu einem Programm hinzugefügt. Wenn das Formular zu einem Programm gehört, ein oder mehrere benutzerdefinierte Felder für Programmmitglieder enthält und `programId` auslässt, verwendet der Endpunkt das Programm des Formulars.
 
-Das erforderliche `leadFormFields`-Objekt enthält ein oder mehrere Name/Wert-Paare für die auszufüllenden Felder. Jedes Feld muss im angegebenen Formular definiert sein, und jeder Name muss der REST-API-Name des Felds sein. Das `email` ist ein Pflichtfeld.
+Das erforderliche `leadFormFields`-Objekt enthält ein oder mehrere Name/Wert-Paare zum Ausfüllen der Felder. Jedes Feld muss im angegebenen Formular definiert sein, und jeder Name muss der REST-API-Name des Felds sein. Das Feld `email` ist erforderlich.
 
-Das optionale `visitorData`-Objekt enthält Daten zu Seitenbesuchen, einschließlich `pageURL`, `queryString`, `leadClientIpAddress` und `userAgentString`. Verwenden Sie diese Option, um zusätzliche Aktivitätsfelder für Filter und Trigger auszufüllen.
+Das optionale Objekt `visitorData` enthält Seitenbesuchsdaten, einschließlich `pageURL`, `queryString`, `leadClientIpAddress` und `userAgentString`. Verwenden Sie diese Option, um zusätzliche Aktivitätsfelder für Filter und Trigger auszufüllen.
 
 Der optionale Cookie-Member verknüpft ein Munchkin-Cookie mit einem Marketo-Personendatensatz. Wenn der Endpunkt einen Lead erstellt, werden diesem Lead frühere anonyme Aktivitäten zugeordnet, es sei denn, das Cookie war zuvor mit einem anderen bekannten Datensatz verknüpft.
 
@@ -830,7 +830,7 @@ Die folgende Abbildung zeigt die entsprechenden Details zur Aktivität „Formul
 
 Verwenden Sie die Zusammenführen-Leads-API, um doppelte Datensätze zu einem Datensatz zu kombinieren. Eine Zusammenführung kombiniert Aktivitätsprotokolle, Programm-, Kampagnen- und Listenmitgliedschaften, CRM-Informationen und Feldwerte.
 
-Übergeben Sie die erfolgreichste Lead-ID als Pfadparameter. Übergeben Sie entweder eine `leadId` als Abfrageparameter oder bis zu 25 kommagetrennte IDs im `leadIds`.
+Übergeben Sie die erfolgreichste Lead-ID als Pfadparameter. Übergeben Sie entweder eine `leadId` als Abfrageparameter oder bis zu 25 kommagetrennte IDs im `leadIds`-Parameter.
 
 
 ### Anfrage
@@ -848,9 +848,9 @@ POST /rest/v1/leads/{id}/merge.json?leadId=1324
 }
 ```
 
-Der Lead im Pfadparameter ist der erfolgreichste Lead. Wenn Feldwerte in Konflikt stehen, verwendet die Zusammenführung den Wert des Gewinners, es sei denn, dieser Wert ist leer und der Wert des verlorenen Datensatzes ist nicht leer. Die Leads im `leadId`- oder `leadIds`-Parameter sind die verlorenen Leads.
+Der Lead im Pfadparameter ist der erfolgreichste Lead. Wenn Feldwerte in Konflikt stehen, verwendet die Zusammenführung den Wert des Gewinners, es sei denn, dieser Wert ist leer und der Wert des verlorenen Datensatzes ist nicht leer. Die Leads im Parameter `leadId` oder `leadIds` sind die verlorenen Leads.
 
-Verwenden Sie für ein Abonnement mit aktivierter SFDC-Synchronisierung den `mergeInCRM`, um die Zusammenführung auch im CRM durchzuführen. Wenn sich beide Datensätze in SFDC befinden und einer ein CRM-Lead ist, während der andere ein CRM-Kontakt ist, gewinnt der CRM-Kontakt unabhängig vom angegebenen Gewinner. Wenn sich ein Datensatz in SFDC befindet und der andere nur in Marketo vorhanden ist, gewinnt der SFDC-Lead unabhängig vom angegebenen Gewinner.
+Für ein Abonnement mit aktivierter SFDC-Synchronisierung können Sie mit dem Parameter `mergeInCRM` auch die Zusammenführung im CRM durchführen. Wenn sich beide Datensätze in SFDC befinden und einer ein CRM-Lead ist, während der andere ein CRM-Kontakt ist, gewinnt der CRM-Kontakt unabhängig vom angegebenen Gewinner. Wenn sich ein Datensatz in SFDC befindet und der andere nur in Marketo vorhanden ist, gewinnt der SFDC-Lead unabhängig vom angegebenen Gewinner.
 
 ## Web-Aktivität verknüpfen
 
@@ -878,9 +878,9 @@ Mitgliedschaft
 
 Abrufen von Lead-Datensätzen basierend auf der Mitgliedschaft in einer statischen Liste oder einem Programm. Sie können auch alle statischen Listen, Programme oder Smart-Kampagnen abrufen, die einen bestimmten Lead enthalten.
 
-Die Antwortstruktur und die optionalen Parameter stimmen mit den GET-Leads nach Filtertyp überein, aber diese API akzeptiert keine `filterType` oder `filterValues`.
+Die Antwortstruktur und die optionalen Parameter stimmen mit den GET-Leads nach Filtertyp überein, aber diese API akzeptiert weder `filterType` noch `filterValues`.
 
-Um die Listen-ID in der Marketo-Benutzeroberfläche zu finden, navigieren Sie zur Liste und überprüfen Sie deren URL. `https://app-****.marketo.com/#ST1001A1` ist 1001 die `id`.
+Um die Listen-ID in der Marketo-Benutzeroberfläche zu finden, navigieren Sie zur Liste und überprüfen Sie deren URL. In `https://app-****.marketo.com/#ST1001A1` ist 1001 die Liste `id`.
 
 ## Abrufen von Programmen nach Lead-ID
 
@@ -923,7 +923,7 @@ GET /rest/v1/list/{listId}/leads.json?batchSize=3
 
 ## Abrufen von Listen nach Lead-ID
 
-Der Endpunkt Listen nach Lead-ID abrufen nimmt einen Lead-Datensatz `id` Pfadparameter und gibt jede statische Liste zurück, die den Lead enthält.
+Der Endpunkt Listen nach Lead-ID abrufen nimmt einen Pfadparameter für den Lead-Datensatz `id` und gibt jede statische Liste zurück, die den Lead enthält.
 
 ### Anfrage
 
@@ -961,11 +961,11 @@ GET /rest/v1/leads/{id}/listMembership.json?batchSize=3
 
 ## Programme
 
-Rufen Sie die Programmmitgliedschaft auf die gleiche Weise wie die Listenmitgliedschaft ab. Das Abrufen von Leads nach Programm-ID akzeptiert dieselben optionalen Anfrageparameter und erfordert den `programId`.
+Rufen Sie die Programmmitgliedschaft auf die gleiche Weise wie die Listenmitgliedschaft ab. Das Abrufen von Leads nach Programm-ID akzeptiert dieselben optionalen Anfrageparameter und erfordert den Pfadparameter `programId`.
 
 Optional können Sie einen Feldparameter übergeben, der eine kommagetrennte Liste von Feldnamen enthält. Wenn Felder ausgelassen werden, umfasst die Antwort `email`, `updatedAt`, `createdAt`, `lastName`, `firstName`, `membership` und `id`. Wenn ein angefordertes Feld nicht zurückgegeben wird, ist sein Wert impliziert null.
 
-Jedes Element im Ergebnis-Array ist ein Lead mit einem untergeordneten Objekt namens „Mitgliedschaft“. Dieses Objekt beschreibt die Beziehung des Leads zum angeforderten Programm und umfasst immer `progressionStatus`, `acquiredBy`, `reachedSuccess` und `membershipDate`.
+Jedes Element im Ergebnis-Array ist ein Lead mit einem untergeordneten Objekt namens „Mitgliedschaft“. Dieses Objekt beschreibt die Beziehung des Leads zum angeforderten Programm und enthält immer `progressionStatus`, `acquiredBy`, `reachedSuccess` und `membershipDate`.
 
 Wenn das übergeordnete Programm ein Interaktionsprogramm ist, umfasst die Mitgliedschaft auch `stream`, `nurtureCadence` und `isExhausted`, um die Position und Aktivität des Leads in diesem Programm zu beschreiben.
 
@@ -1041,7 +1041,7 @@ GET /rest/v1/leads/programs/{programId}.json?batchSize=3
 }
 ```
 
-Der Endpunkt „Programme nach Lead-ID abrufen“ nimmt den Pfadparameter für die Lead-Datensatz-ID an und gibt jedes Programm zurück, das den Lead enthält. Verwenden Sie die optionalen `filterType`- und `filterValues`, um nach Programm-ID zu filtern.
+Der Endpunkt „Programme nach Lead-ID abrufen“ nimmt den Pfadparameter für die Lead-Datensatz-ID an und gibt jedes Programm zurück, das den Lead enthält. Verwenden Sie die optionalen Parameter `filterType` und `filterValues`, um nach Programm-ID zu filtern.
 
 ### Anfrage
 

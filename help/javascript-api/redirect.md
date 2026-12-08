@@ -33,7 +33,7 @@ ht-degree: 8%
 
 Verwenden Sie die RTP Redirect-API, um segmentierte Zielgruppen an eine Ziel-URL zu senden.
 
-- Sie müssen Web Personalization-Kunde sein und das [RTP-Tag](https://experienceleague.adobe.com/de/docs/marketo/using/product-docs/web-personalization/rtp-tag-implementation/deploy-the-rtp-javascript) auf Ihrer Site bereitstellen lassen, bevor Sie die User Context-API verwenden.
+- Sie müssen Web Personalization-Kunde sein und das [RTP-Tag](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/web-personalization/rtp-tag-implementation/deploy-the-rtp-javascript) auf Ihrer Site bereitstellen lassen, bevor Sie die User Context-API verwenden.
 - RTP unterstützt keine Listen mit Account-basierten Marketing-Konten. ABM-Listen und Code beziehen sich nur auf die hochgeladenen Kontolisten (CSV-Dateien), die in RTP verwaltet werden.
 
 ## Nutzung
@@ -55,14 +55,14 @@ Umleitungsbedingungen können Organisation, Branche, ABM-Listen, Standort, ISP o
 | --- | --- | --- |
 | Übereinstimmende Segmente (funktioniert nur nach dem ersten Klick) | matchSegments.name | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;matchesSegments.name&#39; , [&#39;Fortune 1,000&#39; , &#39;Enterprise&#39;] , &#39;<https://www.example.com>&#39;); |
 | Übereinstimmende Segmente (funktioniert nur nach dem ersten Klick) | matchSegments.id | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;matchesSegments.id&#39; , [106 , 107 , 190] , &#39;<https://www.example.com>&#39;); |
-| ABM-Listen | abm.name | rtp(&#39;send&#39;, &#39;redirect&#39; , &#39;abm.name&#39; , [&#39;top_key_accounts&#39;, &#39;active_customers&#39;] , &#39;<https://www.example.com>&#39;); |
+| ABM-Listen | abm.name | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;abm.name&#39; , [&#39;top_key_accounts&#39;, &#39;active_customers&#39;] , &#39;<https://www.example.com>&#39;); |
 | ABM-Listen | abm.code | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;abm.code&#39; , [13 , 15] , &#39;<https://www.example.com>&#39;); |
-| Organisationen | org | rtp(&#39;send&#39;, &#39;redirect&#39; , &#39;org&#39;, [&#39;ebay&#39;], &#39;<https://www.example.com>&#39;); |
-| Standort | location.country | rtp(&#39;send&#39;, &#39;redirect&#39; , &#39;location.country&#39; [&#39;United States&#39;], &#39;<https://www.example.com>&#39;); |
-| Standort | location.state | rtp(&#39;send&#39;, &#39;redirect&#39; , &#39;location.state&#39;, [&#39;ca&#39;], &#39;<https://www.example.com>&#39;); |
+| Organisationen | org | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;org&#39;, [&#39;ebay&#39;], &#39;<https://www.example.com>&#39;); |
+| Standort | location.country | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;location.country&#39; , [&#39;Vereinigte Staaten&#39;], &#39;<https://www.example.com>&#39;); |
+| Standort | location.state | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;location.state&#39;, [&#39;ca&#39;], &#39;<https://www.example.com>&#39;); |
 | Standort | location.city | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;location.city&#39;, [&#39;San Mateo&#39;], &#39;<https://www.example.com>&#39;); |
-| Branchen | Branchen | rtp(&#39;send&#39;, &#39;redirect&#39; , &#39;industries&#39; , [&#39;education&#39;], &#39;<https://www.example.com>&#39;); |
-| ISP | ISP | rtp(&#39;send&#39;, &#39;redirect&#39; , isp , [&#39;false&#39;], &#39;<https://www.example.com>&#39;); |
+| Branchen | Branchen | rtp( &#39;send&#39;, &#39;redirect&#39; , &#39;industries&#39; , [&#39;Education&#39;], &#39;<https://www.example.com>&#39;); |
+| ISP | ISP | rtp( &#39;send&#39;, &#39;redirect&#39; , ISP , [&#39;false&#39;], &#39;<https://www.example.com>&#39;); |
 
 ## Hinweise
 
@@ -109,7 +109,7 @@ rtp('get','campaign');
 1. Erstellen Sie ein Segment mit dem Namen „Redirect by RTP“.
 1. Verwenden Sie den Parameter „Spezifische Seiten“, um Besuchende anzusprechen, die eine Seite mit dem Parameter aufrufen.
 
-![tracking-redirected-Visitors](assets/tracking-redirected-vistors.png)
+![tracking-redirects-visitors](assets/tracking-redirected-vistors.png)
 
 ## Definieren von mehr als einer Bedingung mit verschiedenen Ziel-URLs
 
