@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # E-Mail-Vorlagen
 
@@ -26,7 +26,19 @@ E-Mail-Vorlagen definieren die Struktur und das wiederverwendbare Layout, die be
 
 Das vollständige API-Schema finden Sie in der [Endpunkt-Referenz für E-Mail-Vorlagen](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New)).
 
-E-Mail-Vorlagen, die mit dem neuen E-Mail-Designer erstellt wurden, können in Antworten auf E-Mail-Vorlagen-Endpunkte der Version 1 angezeigt werden, z. B. [E-Mail-Vorlagen abrufen](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Einige Felder sind möglicherweise null oder unvollständig. Verwenden Sie die Endpunkte in diesem Artikel, um vollständige Asset-Details zu erhalten. Um E-Mail-Vorlagen aufzulisten, verwenden Sie den [Filter-Endpunkt](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+Mit dem neuen E-Mail-Designer erstellte E-Mail-Vorlagen werden in Antworten der E-Mail-Vorlagen-Endpunkte der Version 1 angezeigt, z. B. [E-Mail-Vorlagen abrufen](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Einige Felder sind null oder unvollständig. Verwenden Sie die Endpunkte in diesem Artikel, um vollständige Asset-Details zu erhalten. Um E-Mail-Vorlagen aufzulisten, verwenden Sie den [Filter-Endpunkt](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+
+Ihr Asset `id` (z. B. `699d693f27db741b95231274`) identifiziert E-Mail-Vorlagen. Verwenden Sie diese ID im Pfad und in den folgenden Feldern:
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+Die Marketo-ID der Vorlage wird in `externalId` zurückgegeben.
+
+## Anfrage-Header
+
+Um Anfragen zu authentifizieren, senden Sie ein Zugriffstoken in der Kopfzeile `Authorization`. Siehe [Authentifizierung](authentication.md) für Details. Für Anfragen ist außerdem die Kopfzeile `x-app-type` erforderlich, die auf `marketo` gesetzt ist:
 
 E-Mail-Vorlagen werden durch ihr Asset `id` identifiziert (z. B. `699d693f27db741b95231274`). Verwenden Sie diese ID im Pfad und in den folgenden Feldern:
 

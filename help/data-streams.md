@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1347
-ht-degree: 4%
-
+source-wordcount: '1506'
+ht-degree: 3%
 ---
-
 # Datenströme
 
 >[!NOTE]
 >
->Aktuelle Informationen zu Datenströmen finden Sie jetzt unter [Verwenden von Datenströmen](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#).
+>Aktuelle Adobe I/O Events-Setup-Anweisungen finden Sie unter [Verwenden von Datenströmen](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams). Die Einrichtung des Direktversands weiter unten auf dieser Seite ist von der Adobe I/O Events-Registrierung getrennt.
 >
 
 Datenströme liefern große Mengen an Marketo Engage-Daten nahezu in Echtzeit an externe Systeme. Verwenden Sie gestreamte Daten, um zeitnahe Entscheidungen, zielgerichtete Kampagnen, externe Marketing-Prozesse und Auditing zu unterstützen.
@@ -34,7 +32,13 @@ Datenströme bieten die folgenden Vorteile:
 - Warnhinweise für API-Beschränkungen reduzieren
 - Bereitstellen von Daten ohne Massenexporte.
 
-Datenströme stehen denjenigen zur Verfügung, die ein [Marketo Engage-Leistungspaket erworben &#x200B;](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835).
+Für Adobe I/O Events erfordern die [Voraussetzungen für den Marketo-Stream](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream) ein IMS-aktiviertes Marketo Engage-Abonnement mit einem Leistungs- oder Ultimate-Stufenpaket. Ein Entwickler- oder Systemadministratorkonto in Adobe Experience Cloud ist ebenfalls erforderlich. Wenden Sie sich an den Adobe-Support, um die Berechtigung zu bestätigen und die Aktivierung anzufordern.
+
+## Erste Schritte mit Adobe I/O Events
+
+Um sich für Lead-Aktivitätsereignisse in Adobe Developer Console zu registrieren, folgen Sie [Einrichten von Marketo-Lead-Aktivitätsdatenstrom](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup).
+
+Informationen zu den Endpunktanforderungen finden Sie unter [Adobe I/O Events-Webhooks](https://developer.adobe.com/events/docs/guides/). Die Konfiguration des Direktversands weiter unten auf dieser Seite ist nicht das Einrichtungsverfahren für Adobe I/O Events.
 
 ## Übersicht über den Lead-Aktivitäts-Datenstrom
 
@@ -44,10 +48,10 @@ Sie können mehr als 144 Aktivitätstypen abonnieren.
 
 Der Stream kann Folgendes enthalten:
 
-1. Änderungen an allen Lead-Feldern und neu erstellten Leads.
-1. Alle dokumentierten Lead-Aktivitätstypen
-1. Leads gelöscht.
-1. Alle benutzerdefinierten Lead-Objekte, wenn angefordert. Sie können keine einzelnen benutzerdefinierten Objekte auswählen.
+- Änderungen an allen Lead-Feldern und neu erstellten Leads.
+- Alle dokumentierten Lead-Aktivitätstypen
+- Leads gelöscht.
+- Alle benutzerdefinierten Lead-Objekte, wenn angefordert. Sie können keine einzelnen benutzerdefinierten Objekte auswählen.
 
 Häufige Anwendungsfälle sind:
 
@@ -59,7 +63,7 @@ Liste der gestreamten Aktivitäten:
 | AchieveGoalInReferral | ClickPredictiveContent | ReceivedForwardToFriendEmail |
 | --- | --- | --- |
 | AddToList | ClickRTPCallToAction | ReceiveSalesEmail |
-| AddToNurture | ClickSalesEmail | ReferenzToSocial-App |
+| AddToNurture | ClickSalesEmail | ReferToSocial-App |
 | AddToOpportunity | ClickSharedLink | RemoveFromList |
 | AddToSalesCampaign | Lead konvertieren | RemoveFromOpportunity |
 | CallWebhook | Lead löschen | Kampagne anfordern |
@@ -187,9 +191,11 @@ Beispiel für ein Benachrichtigungsereignis:
 
 In den folgenden Abschnitten wird die Konfiguration beschrieben, die zum Empfangen von Daten aus jedem Stream erforderlich ist. Jeder Stream erfordert die Einrichtung von Endpunkten und Integrations-Code.
 
-### Lead-Aktivitätsdatenstrom
+### Direktversand des Lead-Aktivitäts-Datenstroms
 
-Lead-Aktivitäts-Stream sendet abonnierte Lead-Aktivitätsereignisse mit den folgenden Service-Merkmalen:
+In diesem Abschnitt wird die ältere Direkt-Versand-Integration beschrieben, bei der Adobe die Bereitstellung an Ihren REST-Endpunkt konfiguriert. Verwenden Sie für Adobe I/O Events-Registrierungen stattdessen [Erste Schritte mit Adobe I/O Events](#get-started-with-adobe-io-events). Die folgenden Service-Merkmale und Authentifizierungsoptionen beschreiben den Direktversand, nicht Adobe I/O Events.
+
+Der Direktversand sendet abonnierte Lead-Aktivitätsereignisse mit den folgenden Service-Merkmalen:
 
 - Standardmäßig werden die Daten alle zwei Sekunden übertragen.
 - Jedes Abonnement verwendet Batches mit 100-500 Datensätzen.
@@ -198,13 +204,13 @@ Lead-Aktivitäts-Stream sendet abonnierte Lead-Aktivitätsereignisse mit den fol
 
 Implementieren des Lead-Aktivitätsdatenstroms:
 
-1. Zeigen Sie einen HTTP-Endpunkt an, der POST-Anfragen mit einem JSON-Text aus dem öffentlichen Internet empfangen kann. Der Aktivitäts-Push-Datenstrom sendet Anfragen an:
+1. Zeigen Sie einen HTTP-Endpunkt an, der POST-Anfragen mit einem JSON-Text aus dem öffentlichen Internet empfangen kann.
 1. Geben Sie Adobe Folgendes:
    1. Marketo Munchkin-ID für ihr Abonnement
    1. Die URL des Endpunkts in Schritt 1
    1. Die Aktivitätstypen, die sie erhalten möchten (vollständige Liste oben)
    1. Eine Authentifizierungsmethode, mit der der Kunde überprüfen kann, ob die Anfragen rechtmäßig sind. Entweder:
-      1. Eine Identitätsanbieter-URL, Client-ID und ein Client-Geheimnis für die OAuth-Authentifizierung [Client-Anmeldeinformationen](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/)
+      1. Eine Identitätsanbieter-URL, Client-ID und ein Client-Geheimnis für die OAuth-[Authentifizierung mit Client-Anmeldeinformationen](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/)
       1. Ein API-Token, das in Anfragen enthalten sein kann, die vom Lead-Aktivitätsdatenstrom in einer Autorisierungs-HTTP-Kopfzeile gesendet werden
 
 Adobe aktiviert den Datenstrom, nachdem es die erforderlichen Informationen erhalten hat. Der Endpunkt beginnt dann mit dem Empfang von Daten.
@@ -258,7 +264,7 @@ app.listen(port,()=>{
 })
 ```
 
-Siehe [Beispiel für einen Lead Activity Data Stream Consumer](https://github.com/ihgrant/activity-stream-consumer-example) für Beispiel-Anwendungs-Code.
+Beispiel für einen Anwendungs-Code finden Sie im Beispiel für einen Datenstrom-Verbraucher mit Lead-Aktivität [1&rbrace;.](https://github.com/ihgrant/activity-stream-consumer-example)
 
 ### Benutzer-Audit-Datenstrom und Benachrichtigungsdatenstrom
 
@@ -273,23 +279,23 @@ Benutzerüberwachungsereignisse werden über Adobe I/O gesendet. So verwenden Si
    1. Dieser Schritt erfordert eine Adobe-Organisation
    1. Erfordert, dass der Adobe-Organisationsbenutzer die Rolle „Entwickler“ oder „Systemadministrator“ hat
 
-Informationen zum Konfigurieren von Adobe I/O finden [&#x200B; unter „Einrichten von Marketo User Audit-Datenströmen mit Adobe I/O](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-user-audit-data-stream-setup#).
+Informationen zum Konfigurieren von Adobe I/O finden Sie unter [Einrichten von Marketo-Benutzerprüfungs-Datenströmen mit Adobe I/O](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-user-audit-data-stream-setup#).
 
 ### Einrichten des User Audit-Datenstroms in Marketo
 
-Der User Audit-Datenstrom ist derzeit als Teil der Leistungspakete zusammen mit den anderen drei Datenströmen verfügbar. Weitere Informationen zu den Packages finden Sie auf der [&#x200B; „Produktbeschreibungsseite](https://helpx.adobe.com/de/legal/product-descriptions/adobe-marketo-engage---product-description.html) für Produktbeschränkungen und Funktionen.
+Der User Audit-Datenstrom ist derzeit als Teil der Leistungspakete zusammen mit den anderen drei Datenströmen verfügbar. Weitere Informationen zu den Paketen finden Sie auf der [Produktbeschreibungsseite](https://helpx.adobe.com/de/legal/product-descriptions/adobe-marketo-engage---product-description.html) für Produktbeschränkungen und Funktionen.
 
 ### Einrichten von Adobe I/O
 
 [Siehe Erste Schritte mit Adobe I/O Events](https://developer.adobe.com/runtime/docs/guides/getting-started/)
 
-Grundlegende Anweisungen für diesen Anwendungsfall, beginnend bei [console.adobe.io](https://developer.adobe.com/console):
+Grundlegende Anweisungen für diesen Anwendungsfall ab [console.adobe.io](https://developer.adobe.com/console):
 
 Wählen Sie bei Aufforderung entweder **[!UICONTROL Neues Projekt erstellen]** oder **[!UICONTROL Ereignis hinzufügen]**.
 
 ### Erste Schritte mit Ihrem neuen Projekt
 
-Um mit der Verwendung von Adobe-Services zu beginnen, fügen Sie eine API, Ereignisse oder Laufzeit hinzu, lesen Sie unsere [Dokumentation](https://developer.adobe.com/runtime/docs/).
+Um Adobe-Services zu verwenden, eine API, Ereignisse oder Laufzeit hinzuzufügen, lesen Sie unsere [Dokumentation](https://developer.adobe.com/runtime/docs/).
 
 ## Öffentliche Dokumentation
 
