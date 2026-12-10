@@ -14,16 +14,16 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
 source-wordcount: '311'
 ht-degree: 0%
 ---
 # Lead-API-Aktualisierungen abrufen
 
-Ab dem 30. September 2026 schlagen Aufrufe der Endpunkte [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) oder [Lead-Änderungen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) mit dem `listId`-Parameter fehl, wenn die Ziellisten 10.000 oder mehr Leads enthalten. Die Endpunkte geben einen 1003-Fehler-Code zurück, der angibt, dass die statische Zielliste zu viele Datensätze enthält.
+Ab dem 15.03.2027 schlagen Aufrufe der [Lead-Aktivitäten abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) oder [Lead-Änderungen abrufen](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET)-Endpunkte, die den Parameter `listId` enthalten, fehl, wenn die Ziellisten 10.000 oder mehr Leads enthalten. Die Endpunkte geben einen 1003-Fehler-Code zurück, der angibt, dass die statische Zielliste zu viele Datensätze enthält.
 
-Diese Änderung würde sich auf einen oder mehrere aktuelle API-Aufrufe auswirken. Um Service-Unterbrechungen zu vermeiden, müssen Sie die Integration Ihrer Programme mit Marketo möglicherweise bis zum 30. September 2026 aktualisieren.
+Diese Änderung würde sich auf einen oder mehrere aktuelle API-Aufrufe auswirken. Um Service-Unterbrechungen zu vermeiden, müssen Sie die Integration Ihrer Programme mit Marketo möglicherweise bis zum 15.03.2027 aktualisieren.
 
 Diese Abfragen erstellen oft Suchvorgänge, die keine potenziellen Ergebnisse aufweisen, oder eine Zeitüberschreitung, bevor Ergebnisse gefunden werden. Durch die Begrenzung der eingestellten Größe wird die Reaktionsfähigkeit der Abfrage verbessert und Suchvorgänge können zeitnah abgeschlossen werden.
 
@@ -38,7 +38,7 @@ Geben Sie dieses Dokument für die Personen oder das Team frei, die für Ihre Ma
 Verwenden Sie je nach Anwendungsfall eine der folgenden Migrationsoptionen:
 
 * Begrenzen Sie statische Listen, die für die Aktivitätsextraktion verwendet werden, auf 10.000 Mitglieder. Teilen Sie bestehende Listen in kleinere Listen auf, um dieselbe Zielgruppe weiterhin für Aktivitäten abzurufen.
-* Extrahieren von Aktivitäten oder Datenwertänderungen mithilfe von Massenaktivitäten oder Extrahieren von Datenströmen. Verbinden Sie die Ergebnisse mit der statischen Listenmitgliedschaft mit [getLeadByListId](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) oder [Bulk Lead Extract](https://experienceleague.adobe.com/de/docs/marketo-developer/marketo/rest/bulk-extract/bulk-lead-extract).
+* Extrahieren von Aktivitäten oder Datenwertänderungen mithilfe von Massenaktivitäten oder Extrahieren von Datenströmen. Die Ergebnisse mit [getLeadByListId](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) oder [Massen-Lead-Extraktion](https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/rest/bulk-extract/bulk-lead-extract) zu einer statischen Liste verbinden.
 
 ## Was passiert, wenn ich nichts tue?
 
