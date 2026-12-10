@@ -264,7 +264,7 @@ app.listen(port,()=>{
 })
 ```
 
-Beispiel für einen Anwendungs-Code finden Sie im Beispiel für einen Datenstrom-Verbraucher mit Lead-Aktivität [1}.](https://github.com/ihgrant/activity-stream-consumer-example)
+Beispiel für einen Anwendungs-Code finden Sie im Beispiel für einen Datenstrom-Verbraucher mit Lead-Aktivität [1&rbrace;.](https://github.com/ihgrant/activity-stream-consumer-example)
 
 ### Benutzer-Audit-Datenstrom und Benachrichtigungsdatenstrom
 
