@@ -39,15 +39,15 @@ Die -API stellt Schnittstellen für fünf Objekttypen bereit:
 - Programmteilnehmer unterstützen „Einfüge- oder Aktualisierungs“- und Löschvorgänge.
 - Listen (statische Listen) unterstützen das Hinzufügen und Entfernen von Vorgängen.
 
-Lesen Sie [&#x200B; Dokumentation zur Datenaufnahme-API](https://developer.adobe.com/marketo-apis/api/data-ingestion).
+Lesen Sie die Dokumentation zur Datenerfassungs-API [.](https://developer.adobe.com/marketo-apis/api/data-ingestion)
 
 >[!NOTE]
 >
->Für den Zugriff auf die Datenaufnahme-API ist eine Berechtigung für das Paket [Marketo Engage-](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835) erforderlich.
+>Der Zugriff auf die Datenaufnahme-API erfordert eine Berechtigung für das Paket [Marketo Engage-Leistungsstufe](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835).
 
 ## Authentifizierung
 
-Die Datenaufnahme-API verwendet dieselbe OAuth 2.0-Authentifizierungsmethode wie die Marketo REST-API, um ein Zugriffstoken zu generieren. Übergeben Sie das Zugriffstoken in der `X-Mkto-User-Token` HTTP-Kopfzeile. Sie können sie nicht als Abfrageparameter übergeben.
+Die Datenaufnahme-API verwendet dieselbe OAuth 2.0-Authentifizierungsmethode wie die Marketo REST-API, um ein Zugriffstoken zu generieren. Übergeben Sie das Zugriffstoken in der HTTP-Kopfzeile `X-Mkto-User-Token`. Sie können sie nicht als Abfrageparameter übergeben.
 
 Im folgenden Beispiel wird ein Zugriffs-Token in der -Kopfzeile übergeben:
 
@@ -84,7 +84,7 @@ Die Datenaufnahme unterstützt die folgenden benutzerdefinierten HTTP-Kopfzeilen
 | Schlüssel | Wert | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
 | `X-Correlation-Id` | Beliebige Zeichenfolge (maximale Länge 255 Zeichen). | Nein | Kann verwendet werden, um Anfragen über das System nachzuverfolgen. Siehe Marketo Observability Data Stream |
-| `X-Request-Source` | Beliebige Zeichenfolge (maximale Länge 50 Zeichen). | Nein | Kann verwendet werden, um die Anfragequelle im System zu verfolgen. Siehe Marketo Observability Data Stream |
+| `X-Request-Source` | Beliebige Zeichenfolge (maximale Länge 50 Zeichen). | Nein | Kann verwendet werden, um die Anfragequelle über das System zurückzuverfolgen. Siehe Marketo Observability Data Stream |
 
 ### Antwort
 
@@ -98,9 +98,9 @@ Senden von Daten an den Server mit der HTTP-POST-Methode.
 
 Schließen Sie die Daten als application/json in den Anfragetext ein.
 
-Verwenden Sie den Domain-`mkto-ingestion-api.adobe.io`.
+Domain `mkto-ingestion-api.adobe.io` verwenden.
 
-Der Pfad beginnt mit `/subscriptions/MunchkinId`, wobei MunchkinId spezifisch für Ihre Marketo-Instanz ist. Suchen Sie Ihre Munchkin ID in der Marketo Engage-Benutzeroberfläche unter **Admin** > **Mein Konto** > **Support-Informationen**. Der Rest des Pfads gibt die Ressource an.
+Der Pfad beginnt mit `/subscriptions/MunchkinId`, wobei MunchkinId spezifisch für Ihre Marketo-Instanz ist. Suchen Sie Ihre Munchkin-ID in der Marketo Engage-Benutzeroberfläche unter **Admin** > **Mein Konto** > **Support-Informationen**. Der Rest des Pfads gibt die Ressource an.
 
 Beispiel-URL für Personen:
 
@@ -124,7 +124,7 @@ Beispiel-URL für Listen:
 
 ### Antworten
 
-Jede Antwort gibt eine eindeutige Anfrage-ID im `X-Request-Id` zurück.
+Jede Antwort gibt eine eindeutige Anforderungs-ID in der Kopfzeile `X-Request-Id` zurück.
 
 Beispiel einer Anfrage-ID über den Header:
 
@@ -145,7 +145,7 @@ Date: Wed, 18 Oct 2023 18:56:49 GMT
 
 ### Fehler
 
-Wenn ein Aufruf fehlschlägt, wird ein Nicht-202-Status und ein Antworttext mit Fehlerdetails zurückgegeben. Der `application/json` Antworttext enthält ein -Objekt mit `error_code` und `message`.
+Wenn ein Aufruf fehlschlägt, wird ein Nicht-202-Status und ein Antworttext mit Fehlerdetails zurückgegeben. Der `application/json`-Antworttext enthält ein Objekt mit `error_code` und `message` Mitgliedern.
 
 Die folgenden Fehler-Codes werden vom Adobe Developer-Gateway wiederverwendet.
 
@@ -204,7 +204,7 @@ Verwenden Sie diesen Endpunkt, um Personendatensätze zu upsertieren.
 | --- | --- | --- | --- | --- |
 | `priority` | Zeichenfolge | Nein | Priorität der Anfrage: normal oder hoch | Normal |
 | `partitionName` | Zeichenfolge | Nein | Name der Personenpartition | Standard |
-| `dedupeFields` | Objekt | Nein | Zu deduplizierende Attribute. Ein oder zwei Attributnamen sind zulässig. <br/> In einem AND-Vorgang werden zwei Attribute verwendet. Wenn beispielsweise sowohl `email` als auch `firstName` angegeben sind, werden sie beide verwendet, um eine Person mithilfe des AND-Vorgangs nachzuschlagen. <br/>Unterstützte Attribute sind: `id`, `email`, `sfdcAccountId`, `sfdcContactId`, `sfdcLeadId` `sfdcLeadOwnerId`, benutzerdefinierte Attribute (nur vom Typ „string“ und „integer„) `email` |  |
+| `dedupeFields` | Objekt | Nein | Zu deduplizierende Attribute. Ein oder zwei Attributnamen sind zulässig. <br/> In einem AND-Vorgang werden zwei Attribute verwendet. Wenn beispielsweise sowohl `email` als auch `firstName` angegeben sind, werden sie beide verwendet, um eine Person mithilfe des AND-Vorgangs nachzuschlagen. <br/>Unterstützte Attribute sind: `id`, `email`, `sfdcAccountId`, `sfdcContactId`, `sfdcLeadId` `sfdcLeadOwnerId`, benutzerdefinierte Attribute (nur Typ „String“ und „Integer„), `email` |  |
 | `persons` | Array von Objekten | Ja | Liste der Name-Wert-Paare für das Attribut der Person | – |
 
 Erforderliche Berechtigungen sind `Read-Write Lead`.
@@ -277,7 +277,7 @@ Verwenden Sie diesen Endpunkt, um benutzerdefinierte Objektdatensätze zu upsert
 
 Erforderliche Berechtigungen sind `Read-Write Custom Object`.
 
-Wenn in der Anfrage ein Verknüpfungsfeld zu einer Person angegeben ist und diese Person nicht vorhanden ist, werden mehrere weitere Zustellversuche unternommen. Wenn diese Person im Wiederholungsfenster (65 Minuten) hinzugefügt wird, ist die Aktualisierung erfolgreich. Wenn beispielsweise das Verknüpfungsfeld auf Person `email` ist und Person nicht vorhanden ist, werden weitere Zustellversuche unternommen.
+Wenn in der Anfrage ein Verknüpfungsfeld zu einer Person angegeben ist und diese Person nicht vorhanden ist, werden mehrere weitere Zustellversuche unternommen. Wenn diese Person während des Wiederholungsfensters (65 Minuten) hinzugefügt wird, ist die Aktualisierung erfolgreich. Wenn beispielsweise das Verknüpfungsfeld `email` für Person lautet und Person nicht vorhanden ist, werden weitere Zustellversuche unternommen.
 
 ### Beispiel für benutzerdefinierte Objekte
 
@@ -342,17 +342,17 @@ Verwenden Sie diesen Endpunkt, um Firmendatensätze zu synchronisieren. Es unter
 | Schlüssel | Datentyp | Erforderlich | Wert | Standardwert |
 | --- | --- | --- | --- | --- |
 | `action` | Zeichenfolge | Nein | Synchronisierungsaktion: `createOnly`, `updateOnly` oder `createOrUpdate` | `createOrUpdate` |
-| `dedupeBy` | Zeichenfolge | Nein | Feld für Deduplizierung: `dedupeFields` oder `idField` (ohne Unterscheidung zwischen Groß- und Kleinschreibung). Für `createOnly` und `createOrUpdate` ist nur `dedupeFields` zulässig. Beides ist `updateOnly` zulässig. | `dedupeFields` |
-| `input` | Array von Objekten | Ja | Liste der Name-Wert-Paare für Firmenattribute. Akzeptiert JSON-`input` oder -`companies`. | – |
+| `dedupeBy` | Zeichenfolge | Nein | Feld für Deduplizierung: `dedupeFields` oder `idField` (Groß-/Kleinschreibung wird nicht beachtet). Für `createOnly` und `createOrUpdate` ist nur `dedupeFields` zulässig. Für `updateOnly` sind beide zulässig. | `dedupeFields` |
+| `input` | Array von Objekten | Ja | Liste der Name-Wert-Paare für Firmenattribute. Akzeptiert den JSON-Schlüssel `input` oder `companies`. | – |
 
-Jedes Unternehmensobjekt im `input`-Array unterstützt die folgenden Felder:
+Jedes Unternehmensobjekt im Array `input` unterstützt die folgenden Felder:
 
 | Schlüssel | Datentyp | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
 | `externalCompanyId` | Zeichenfolge | bedingt | Externe Unternehmenskennung. Erforderlich, wenn `dedupeBy` `dedupeFields` ist. Nicht zulässig, wenn `dedupeBy` `idField` ist. |
 | `id` | Lang | bedingt | Interne Marketo-Unternehmens-ID. Erforderlich, wenn `dedupeBy` `idField` und `action` `updateOnly` ist. Nicht zulässig, wenn `dedupeBy` `dedupeFields` ist. |
 | `company` | Zeichenfolge | Nein | Firmenname. |
-| (beliebiges Feld) | Beliebig | Nein | Zusätzliche standardmäßige oder benutzerdefinierte Unternehmensfelder gemäß Definition in [Firmen beschreiben](companies.md). Bei Feldnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden. |
+| (beliebiges Feld) | Beliebig | Nein | Zusätzliche standardmäßige oder benutzerdefinierte Unternehmensfelder gemäß Definition von [Firmen beschreiben](companies.md). Bei Feldnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden. |
 
 Erforderliche Berechtigungen sind `Read-Write Company`.
 
@@ -417,10 +417,10 @@ Erforderliche Berechtigungen sind `Read-Write Company`.
 | Regel | Detail |
 | --- | --- |
 | Aktion | Muss eines der folgenden sein: `createOnly`, `updateOnly`, `createOrUpdate`. Von Schreibweise abhängig. |
-| deduplizieren nach | Muss `dedupeFields` oder `idField` sein (ohne Unterscheidung zwischen Groß- und Kleinschreibung). Die Standardeinstellung ist `dedupeFields`. |
-| deduplizierenNach + Aktion | `createOnly` und `createOrUpdate` nur `dedupeFields`. `updateOnly` erlaubt sowohl `dedupeFields` als auch `idField`. |
-| Wenn `dedupeBy=dedupeFields` | Jedes Unternehmen muss über `externalCompanyId` verfügen. Feld `id` darf nicht vorhanden sein. |
-| Wenn `dedupeBy=idField` | Jedes Unternehmen muss über `id` verfügen. Feld `externalCompanyId` darf nicht vorhanden sein. |
+| deduplizieren nach | Muss `dedupeFields` oder `idField` sein (Groß-/Kleinschreibung wird nicht beachtet). Die Standardeinstellung ist `dedupeFields`. |
+| deduplizierenNach + Aktion | `createOnly` und `createOrUpdate` lassen nur `dedupeFields` zu. `updateOnly` erlaubt sowohl `dedupeFields` als auch `idField`. |
+| Wenn `dedupeBy=dedupeFields` | Jede Firma muss über `externalCompanyId` verfügen. Feld `id` darf nicht vorhanden sein. |
+| Wenn `dedupeBy=idField` | Jede Firma muss über `id` verfügen. Feld `externalCompanyId` darf nicht vorhanden sein. |
 | `input` / `companies` | Darf nicht null oder leer sein. |
 | Max. Objekte pro Anfrage | 1,000 |
 
@@ -447,15 +447,15 @@ Endpunkt, der zum Synchronisieren des Programmmitgliedsstatus, Hinzufügen von L
 | --- | --- | --- | --- | --- |
 | Programme | Array von Objekten | Ja | Liste der Programmvorgänge. Jeder gibt ein Programm, einen Zielstatus und die Leads zur Synchronisierung an. | – |
 
-Jedes Objekt im `programs`-Array enthält:
+Jedes Objekt im Array `programs` enthält:
 
 | Schlüssel | Datentyp | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
 | programId | Lang | Ja | Die Marketo-Programm-ID. Muss eine positive Ganzzahl sein. |
-| status | Zeichenfolge | Ja | Der festzulegende Status des Programmmitglieds, z. B. `"Member"` oder `"Influenced"`. Akzeptiert JSON-`statusName` oder -`status`. Der Wert darf nicht `"Not in Program"` sein. Verwenden Sie stattdessen den Endpunkt „delete“. |
-| Mitglieder | Array von Objekten | Ja | Liste der Lead-Verweise, die dem Programm hinzugefügt oder aktualisiert werden sollen. Akzeptiert JSON-`input` oder -`members`. |
+| status | Zeichenfolge | Ja | Der festzulegende Status des Programmmitglieds, z. B. `"Member"` oder `"Influenced"`. Akzeptiert den JSON-Schlüssel `statusName` oder `status`. Der Wert darf nicht `"Not in Program"` sein. Verwenden Sie stattdessen den Löschendpunkt . |
+| Mitglieder | Array von Objekten | Ja | Liste der Lead-Verweise, die dem Programm hinzugefügt oder aktualisiert werden sollen. Akzeptiert den JSON-Schlüssel `input` oder `members`. |
 
-Jedes Objekt im `members`-Array enthält:
+Jedes Objekt im Array `members` enthält:
 
 | Schlüssel | Datentyp | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
@@ -516,7 +516,7 @@ Erforderliche Berechtigungen sind `Read-Write Lead`.
 | --- | --- |
 | Programme | Darf nicht null oder leer sein. |
 | programId | Erforderlich. Muss eine positive Ganzzahl sein. |
-| status | Erforderlich. Darf nicht leer sein. Darf nicht `"Not in Program"` sein (ignoriert Groß- und Kleinschreibung). Verwenden Sie stattdessen den Endpunkt „delete“. |
+| status | Erforderlich. Darf nicht leer sein. Darf nicht `"Not in Program"` sein (ignoriert Groß-/Kleinschreibung). Verwenden Sie stattdessen den Endpunkt „delete“. |
 | Mitglieder | Darf nicht null oder leer sein. |
 | leadId | Erforderlich für jedes Element im Eingabe-Array. |
 | Max. Leads pro Anfrage | Insgesamt 1.000 Mitglieder in allen Programmen. |
@@ -548,14 +548,14 @@ Endpunkt zum Entfernen von Leads aus Programmen. Dadurch wird der Mitgliedschaft
 | --- | --- | --- | --- | --- |
 | Programme | Array von Objekten | Ja | Liste der Vorgänge zum Löschen von Programmen. Jeder gibt ein Programm und die zu entfernenden Leads an. | – |
 
-Jedes Objekt im `programs`-Array enthält:
+Jedes Objekt im Array `programs` enthält:
 
 | Schlüssel | Datentyp | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
 | programId | Lang | Ja | Die Marketo-Programm-ID. Muss eine positive Ganzzahl sein. |
-| Mitglieder | Array von Objekten | Ja | Liste der Lead-Referenzen, die aus dem Programm entfernt werden sollen. Akzeptiert JSON-`input` oder -`members`. |
+| Mitglieder | Array von Objekten | Ja | Liste der Lead-Referenzen, die aus dem Programm entfernt werden sollen. Akzeptiert den JSON-Schlüssel `input` oder `members`. |
 
-Jedes Objekt im `members`-Array enthält:
+Jedes Objekt im Array `members` enthält:
 
 | Schlüssel | Datentyp | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
@@ -785,10 +785,10 @@ Diese Beschränkungen gelten einheitlich für Personen, benutzerdefinierte Objek
 
 Die Datenaufnahme-API unterscheidet sich von anderen Marketo-REST-APIs wie folgt:
 
-- Übergeben Sie das Zugriffstoken in der `X-Mkto-User-Token`.
-- Verwenden Sie die `mkto-ingestion-api.adobe.io`.
-- Beginnen Sie den URL-Pfad mit `/subscriptions/MunchkinId`.
+- Übergeben Sie das Zugriffstoken in der Kopfzeile `X-Mkto-User-Token`.
+- `mkto-ingestion-api.adobe.io`-Domain verwenden.
+- URL-Pfad mit `/subscriptions/MunchkinId` beginnen.
 - Verwenden Sie keine Abfrageparameter.
 - Ein erfolgreicher Aufruf gibt den Status 202 und einen leeren Antworttext zurück.
 - Ein fehlgeschlagener Aufruf gibt einen Nicht-202-Status und einen Antworttext zurück, der `{ "error_code" : "Error Code", "message" : "Message" }` enthält.
-- Der `X-Request-Id`-Header gibt die Anfrage-ID zurück.
+- Die Kopfzeile `X-Request-Id` gibt die Anfrage-ID zurück.

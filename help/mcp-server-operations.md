@@ -219,4 +219,4 @@ Melden Sie nicht übereinstimmende Ereignisse und die Abschaltung der Antwort. S
 
 Aktuelle Felder und die Anzahl der Smart-Listen geben keinen früheren Status an. Verwendet gespeicherte Aktivitäten für den Verlauf. Bei Ereignissen der statischen Liste wird kein Mitgliedschaftsverlauf für die Smart-Liste erstellt, und fehlende Ereignisse beweisen nicht, dass eine Interaktion nie stattgefunden hat.
 
-Informationen zum Umgang mit Daten mit der KI [!DNL Marketo] und dem MCP-Server [!DNL Marketo Engage] finden Sie unter [Dateninformationen](https://experienceleague.adobe.com/de/docs/marketo/using/product-docs/marketo-ai/data-information).
+Informationen zum Umgang mit Daten mit der KI [!DNL Marketo] und dem MCP-Server [!DNL Marketo Engage] finden Sie unter [Dateninformationen](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
